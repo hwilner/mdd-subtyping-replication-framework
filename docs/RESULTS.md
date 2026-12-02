@@ -136,7 +136,7 @@ The input-QC machinery of `src/loso_replication/qc.py` was run on a synthetic de
 |---|---|---|---|---|
 | `main` | b2d9e23 | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 40/40 pass (14.57 s) | Python 3.12, CPU |
 | `main` | b2d9e23 | `make check-repro` | Pass | 8 committed summary keys reproduced exactly |
-| `chore/daily-2026-10-02-mdd-subtyping-replication-framework` | 855eb42 | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 40/40 pass (13.90 s) | Python 3.12, CPU; same code/tests as main; branch lacks the root verification note |
+| `chore/daily-2026-10-02-mdd-subtyping-replication-framework` | 855eb42 | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 40/40 pass (13.90 s) | Same code/tests as main; branch lacks the root verification note |
 | `chore/daily-2026-10-02-mdd-subtyping-replication-framework` | 855eb42 | `make check-repro` | Pass | 8 committed summary keys reproduced exactly |
 | `main` | 30a010b, aaf05cf | `PYTHONPATH=$PWD:$PWD/src python -m pytest -q` | 58/58 pass (14.66 s) | Python 3.12, CPU; adds benchmark-runner and paper1-rendering tests |
 | `main` | 30a010b, aaf05cf | `make check-repro` | Pass | 8 committed summary keys reproduced exactly |
