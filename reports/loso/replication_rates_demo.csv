@@ -1,0 +1,9 @@
+key,feature,modality,expected_direction,citation,n_folds,n_train_significant,n_direction_consistent,n_replicated,replication_rate,mean_heldout_d,status
+yan2019_dmn_pcc_hypo,fc_dmn_pcc_mpfc,FC,-1,"Yan et al., 2019, PNAS (REST-meta-MDD)",6,6,6,6,1.0,-1.6233450343640652,evaluated
+yan2019_dmn_seed_hypo,fc_dmn_seed_wholebrain,FC,-1,"Yan et al., 2019, PNAS (REST-meta-MDD)",6,6,6,6,1.0,-1.9110088287187257,evaluated
+mulders2015_sgcc_dmn_hyper,fc_sgacc_dmn,FC,1,"Mulders et al., 2015, Front. Psychiatry (meta-analysis)",6,6,6,6,1.0,1.7308552199971592,evaluated
+kaiser2015_dmn_hypo,fc_dmn_within_network,FC,-1,"Kaiser et al., 2015, JAMA Psychiatry (meta-analysis)",6,6,6,6,1.0,-1.6368329397309385,evaluated
+kaiser2015_salience_hypo,fc_salience_within_network,FC,-1,"Kaiser et al., 2015, JAMA Psychiatry (meta-analysis)",6,4,2,2,0.5,-0.8072110299461596,evaluated
+tozzi2020_dlpfc_hypo,fc_dlpfc_dmn,FC,-1,"Tozzi et al., 2020, bioRxiv / REST-meta-MDD Phase II",6,6,6,6,1.0,-1.8833540814757699,evaluated
+li2013_reho_dmn_altered,reho_precuneus,ReHo,-1,"Li et al., 2013, J. Affect. Disord.",6,6,2,2,0.3333333333333333,0.6332549370481907,evaluated
+liu2013_alff_frontal_altered,alff_medial_prefrontal,ALFF,-1,"Liu et al., 2013, PLoS ONE",6,0,0,0,,-0.06542088734269116,evaluated

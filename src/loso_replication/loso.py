@@ -45,7 +45,13 @@ def effect_sizes(X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 @dataclass
 class FoldResult:
-    """Replication metrics for one held-out site."""
+    """Replication metrics for one held-out site.
+
+    The per-feature arrays (``train_d``, ``train_p``, ``test_d``,
+    ``test_p``) are aligned with the input feature columns and are what the
+    per-finding tabulation of :mod:`loso_replication.replication_rates`
+    consumes; the scalar metrics aggregate over them.
+    """
 
     held_out_site: str
     n_train: int
@@ -56,6 +62,7 @@ class FoldResult:
     train_d: np.ndarray = field(repr=False)
     test_d: np.ndarray = field(repr=False)
     test_p: np.ndarray = field(repr=False)
+    train_p: np.ndarray = field(repr=False, default=None)
 
 
 @dataclass
@@ -256,6 +263,7 @@ class LosoReplicator:
                     train_d=d_train,
                     test_d=d_test,
                     test_p=p_test,
+                    train_p=p_train,
                 )
             )
         if not folds:

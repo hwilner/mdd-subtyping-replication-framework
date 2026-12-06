@@ -1,7 +1,7 @@
 # One-command entry points. Real-data runs require the REST-meta-MDD
 # Phase II DUA and a local data root (never committed).
 
-.PHONY: install test stage-demo benchmark-demo benchmark check-repro folds-demo paper1-demo diagnostics-demo qc-demo
+.PHONY: install test stage-demo benchmark-demo benchmark check-repro folds-demo paper1-demo diagnostics-demo qc-demo rates-demo
 
 DATA_ROOT ?= data/demo
 
@@ -49,3 +49,9 @@ diagnostics-demo:
 # planted motion outliers (issue #13 machinery; writes reports/qc/).
 qc-demo:
 	python scripts/run_qc_report.py --data-root $(DATA_ROOT) --synthetic
+
+# Per-finding replication-rate tabulation on the findings-named synthetic
+# benchmark with planted ground truth (issue #14 machinery; writes
+# reports/loso/replication_rates_demo.* and the Figure 4 demo SVG).
+rates-demo:
+	python scripts/run_replication_rates.py
