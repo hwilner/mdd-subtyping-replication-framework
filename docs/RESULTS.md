@@ -95,6 +95,10 @@ The input-QC machinery of `src/loso_replication/qc.py` was run on a synthetic de
 | site_4 | -0.0721 | 1.2515 |
 | site_5 | 0.1155 | 1.2386 |
 
+### Per-finding replication-rate demonstration (issue #14 machinery)
+
+The per-finding tabulation of `src/loso_replication/replication_rates.py` was run on a findings-named synthetic benchmark whose columns are the registry's own features, with planted ground truth fixed by design — five replicable findings (effect in the registry direction at every site), two non-replicable findings (random sign per site), and one null finding (`make rates-demo`). The machine-readable table is `reports/loso/replication_rates_demo.csv`, the rendered version `reports/loso/replication_rates_demo.md`, and the per-finding rate figure `reports/loso/fig4_replication_rates_demo.svg` (deterministic SVG, regenerates byte-identically). The tabulator recovers the planted classes: all five replicable findings replicate in 6/6 folds (rate 1.000), the two non-replicable findings reach rates of 0.500 and 0.333, and the null finding never reaches train significance (rate undefined, reported as an em dash — folds without a detectable training effect are counted, not dropped). These numbers validate the tabulation machinery on planted truth — they are a synthetic demonstration, not an MDD finding. The real-data per-finding table remains the pre-registered shell of Table 4 (awaiting #2, #8, #9); the scoring definitions are fixed in docs/METHODS.md ("Per-finding replication scoring") ahead of any real-data run.
+
 ## Pre-registered real-data result shells
 
 **Table 4. Replication of published MDD connectivity findings on REST-meta-MDD Phase II.** Planned primary output of the real-data benchmark; population is blocked on #2, fold execution on #3/#6/#9, and table/figure rendering on #14. No real-data analysis has been run.
@@ -128,6 +132,8 @@ The input-QC machinery of `src/loso_replication/qc.py` was run on a synthetic de
 
 **Figure 3. Pre- versus post-ComBat site-effect diagnostics.** Planned real-data figure; authorized by #10 after harmonization (#8) and QC (#13).
 
+**Figure 4. Per-finding LOSO replication rates.** Planned real-data figure; authorized by #14 after fold execution (#9). The plotting contract is locked by a demo rendering from the findings-named synthetic benchmark (Table 4a): `scripts/run_replication_rates.py` regenerates `reports/loso/fig4_replication_rates_demo.svg` (caption in `reports/loso/fig4_replication_rates_demo_caption.md`) byte-identically, guarded by `tests/test_replication_rates.py`. The real-data version of this figure remains planned under #14.
+
 ## Validation record
 
 **Table 6. Repository validation performed for this documentation update.** Tests exercise synthetic ComBat harmonization, LOSO splitting/metrics, staging, script provenance, and exact reproduction of the committed demo report. They do not validate scientific claims about MDD.
@@ -149,5 +155,7 @@ The input-QC machinery of `src/loso_replication/qc.py` was run on a synthetic de
 | `main` | 9f282e0 (fresh codeload tarball, 2026-12-02) | `python -m pytest -q` | 82/82 pass (17.68 s) | Python 3.12.12, CPU; independent re-verification of the 2026-11-26 head |
 | `main` | 9f282e0 (fresh codeload tarball, 2026-12-02) | `make check-repro` | Pass | 8 committed summary keys reproduced exactly |
 | `main` | 9f282e0 (fresh codeload tarball, 2026-12-02) | full pipeline re-run: `benchmark-demo`, `folds-demo`, `paper1-demo`, `diagnostics-demo`, `qc-demo` | 23/23 committed artifacts byte-identical | SHA-256 comparison of the regenerated tree against the committed tree |
+| `main` | issue-#14 machinery change set (2026-12-06) | `python -m pytest -q` | 90/90 pass (20.15 s) | Python 3.12.12, CPU; adds 8 per-finding tabulation tests (issue #14 machinery) |
+| `main` | issue-#14 machinery change set (2026-12-06) | `make check-repro`; full pipeline re-run incl. `rates-demo` | Pass; 28/28 committed artifacts byte-identical | 8 committed summary keys reproduced exactly; all prior demo outputs unchanged by the new tabulation track |
 
 The older verification note remains at `results.md`; this file is the paper-style results record used by the README going forward.

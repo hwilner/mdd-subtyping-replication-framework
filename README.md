@@ -70,6 +70,8 @@ The synthetic run covers 240 subjects, 60 FC features, and 6 sites, with 0 skipp
 | `src/benchmark/` | Config-driven single-fold runner: fold configuration, checksummed per-fold outputs, manifest verification (issue #6). |
 | `scripts/run_fold.py` | One-command single-fold runner (`--fold SITE` or `--all`); same pipeline contract as `run_loso.py`. |
 | `reports/paper1/` | Paper 1 table/figure rendering scripts plus committed demo outputs; regenerate with `make paper1-demo` (issue #7 infrastructure). |
+| `src/loso_replication/replication_rates.py` | Per-finding replication-rate tabulation over LOSO folds against the findings registry (issue #14 machinery), plus a findings-named synthetic benchmark with planted replicable / non-replicable / null findings. |
+| `scripts/run_replication_rates.py` | One-command per-finding demo writing `reports/loso/replication_rates_demo.{csv,md}` and the Figure 4 demo SVG; `make rates-demo` regenerates the committed demo outputs. |
 | `scripts/check_demo_reproducibility.py` | Fails if the committed demo benchmark numbers no longer reproduce. |
 | `Makefile` | `make benchmark-demo`, `make benchmark DATA_ROOT=...`, and `make check-repro`. |
 | `.github/workflows/ci.yml` | Python 3.10-3.12 tests plus staged-demo and reproducibility checks. |
@@ -104,6 +106,7 @@ synthetic artifacts):
 ```bash
 make folds-demo    # checksummed per-fold outputs under reports/loso/folds/
 make paper1-demo   # regenerate Tables 1-3 and Figure 2 (demo) under reports/paper1/
+make rates-demo    # per-finding replication-rate demo (Table 4a + Figure 4) under reports/loso/
 ```
 
 Real-data pipeline (after DUA approval, see [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md)):

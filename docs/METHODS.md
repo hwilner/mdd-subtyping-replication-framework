@@ -13,8 +13,9 @@ Audience: new contributors, including those new to data science. This document s
 | One-command benchmark | `scripts/run_loso.py`, `Makefile` | `make benchmark` (real, post-DUA) and `make benchmark-demo` (synthetic) |
 | Batch-effect diagnostics | `src/loso_replication/diagnostics.py`, `scripts/run_diagnostics.py` | Pre/post-ComBat site eta^2 (per-feature variance decomposition), cross-validated site-classification accuracy, between-site mean spread, and case-control effect-map preservation; demo outputs under `reports/diagnostics/` (issue #10 machinery, real-data run pending #8/#2) |
 | Motion/preprocessing input QC | `src/loso_replication/qc.py`, `scripts/run_qc_report.py` | Per-site motion-outlier tabulation (auto-detected or explicit FD column; declared 0.2 mm default threshold), union exclusion/retention counts, and pooled per-site feature-distribution summaries with a deterministic SVG; demo outputs under `reports/qc/` (issue #13 machinery on planted motion outliers, real-data run pending #8/#2). Inputs only — never touches harmonization |
+| Per-finding replication-rate tabulation | `src/loso_replication/replication_rates.py`, `scripts/run_replication_rates.py` | Re-slices LOSO fold results per registered finding (train-significant / direction-consistent / replicated counts, replication rate, mean held-out d); validated end to end on a findings-named synthetic benchmark with planted replicable / non-replicable / null findings; demo outputs under `reports/loso/replication_rates_demo.*` (issue #14 machinery, real-data run pending #9) |
 | Synthetic demo | `src/loso_replication/simulate.py`, `reports/loso/` | 6 sites × 240 subjects, planted effects + planted site shifts; demo run: mean sign consistency 0.760, effect-map correlation 0.585, held-out significance 0.895 |
-| Tests | `tests/` | 82 green tests (verified on Python 3.12; CI also runs 3.10-3.12): ComBat removes planted site effects while preserving biology; LOSO recovers planted replicable effects and flags non-replicable ones; staging roundtrip; diagnostics detect planted batch shifts pre-ComBat, their removal post-ComBat, and effect-map preservation; QC recovers exactly the planted motion outliers, unions exclusion criteria, and refuses unstaged data |
+| Tests | `tests/` | 90 green tests (verified on Python 3.12; CI also runs 3.10-3.12): ComBat removes planted site effects while preserving biology; LOSO recovers planted replicable effects and flags non-replicable ones; staging roundtrip; diagnostics detect planted batch shifts pre-ComBat, their removal post-ComBat, and effect-map preservation; QC recovers exactly the planted motion outliers, unions exclusion criteria, and refuses unstaged data; per-finding tabulation recovers the planted replicable / non-replicable / null classes and refuses misaligned fold arrays |
 
 ## Intended (blocked on data access)
 
@@ -49,6 +50,18 @@ Each LOSO fold computes a Cohen's d effect map on the training sites and on the 
 
 Synthetic demo values (6 sites × 240 subjects): sign consistency 0.760, effect-map correlation 0.585, held-out significance 0.895 — note how held-out significance is highest here because the planted synthetic effects are strong; on real data, expect held-out significance to be the hardest metric.
 
+## Per-finding replication scoring (issue #14 machinery)
+
+The three metrics above score the whole effect map per fold. The Paper 1 replication table (docs/RESULTS.md Table 4) is organized per published finding, so `src/loso_replication/replication_rates.py` re-slices the same fold results against the findings registry (`src/loso_replication/findings.py`). The scoring definitions are fixed here, ahead of any real-data run:
+
+- a fold is **train-significant** for a finding when the finding's feature reaches p < α on the training sites;
+- a train-significant fold is **direction-consistent** when the held-out Cohen's d has the registry's expected direction;
+- a train-significant fold is **replicated** when it is direction-consistent AND the held-out effect is nominally significant (p < α);
+- the **replication rate** is replicated folds / train-significant folds; folds where the finding never reaches train significance are counted and reported, not averaged away, and a finding whose feature is absent from the matrix is recorded as `feature_absent` rather than dropped;
+- the **mean held-out effect** is averaged over all folds, not only train-significant ones, so the effect-size summary cannot be inflated by conditioning on significance.
+
+The tabulation path is validated end to end on a findings-named synthetic benchmark with planted ground truth (five replicable, two non-replicable, one null finding; `make rates-demo`, demo outputs under `reports/loso/replication_rates_demo.*` and docs/RESULTS.md Table 4a), which recovers the planted classes.
+
 ## Why the closed-form empirical-Bayes approximation (a documented limitation)
 
 The original ComBat fits posterior hyperparameters iteratively (Expectation-Maximization / MCMC). Our built-in implementation uses closed-form method-of-moments priors and a one-shot posterior estimate. This is faster, deterministic, dependency-free, and — on synthetic data with planted shifts — demonstrably removes site effects while preserving biology (see tests). It is, however, an **approximation**; small-sample behavior can differ from the reference implementation. The cross-check plan: once real data are staged (post-DUA), rerun harmonization with the optional `neuroCombat` backend (`prefer_neurocombat=True`) and compare residual site effects and LOSO metrics before any results are frozen. Divergence beyond tolerance would block the benchmark until resolved (issue #5).
@@ -57,7 +70,7 @@ The original ComBat fits posterior hyperparameters iteratively (Expectation-Maxi
 
 ### Batch effects vs. biology — the confounding trap
 
-If diagnosis is unevenly distributed across sites (site A scans mostly patients, site B mostly controls), ComBat can **erase real biology**: it sees "this site is higher" and flattens the difference, even if the difference is disease, not scanner. The safeguard is *covariate protection*: include diagnosis (and age, sex) in the ComBat design so those effects are explicitly preserved while only the residual site component is removed. Our staging pipeline enforces balanced covariate summaries and reports per-site diagnosis counts before harmonization; the real-data QC issue (#5) includes a confounding diagnostic (variance explained by site before vs. after, conditional on diagnosis).
+If diagnosis is unevenly distributed across sites (site A scans mostly patients, site B scans mostly controls), ComBat can **erase real biology**: it sees "this site is higher" and flattens the difference, even if the difference is disease, not scanner. The safeguard is *covariate protection*: include diagnosis (and age, sex) in the ComBat design so those effects are explicitly preserved while only the residual site component is removed. Our staging pipeline enforces balanced covariate summaries and reports per-site diagnosis counts before harmonization; the real-data QC issue (#5) includes a confounding diagnostic (variance explained by site before vs. after, conditional on diagnosis).
 
 ### Effect size vs. p-value
 
