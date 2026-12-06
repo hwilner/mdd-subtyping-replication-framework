@@ -70,7 +70,7 @@ The original ComBat fits posterior hyperparameters iteratively (Expectation-Maxi
 
 ### Batch effects vs. biology — the confounding trap
 
-If diagnosis is unevenly distributed across sites (site A scans mostly patients, site B scans mostly controls), ComBat can **erase real biology**: it sees "this site is higher" and flattens the difference, even if the difference is disease, not scanner. The safeguard is *covariate protection*: include diagnosis (and age, sex) in the ComBat design so those effects are explicitly preserved while only the residual site component is removed. Our staging pipeline enforces balanced covariate summaries and reports per-site diagnosis counts before harmonization; the real-data QC issue (#5) includes a confounding diagnostic (variance explained by site before vs. after, conditional on diagnosis).
+If diagnosis is unevenly distributed across sites (site A scans mostly patients, site B mostly controls), ComBat can **erase real biology**: it sees "this site is higher" and flattens the difference, even if the difference is disease, not scanner. The safeguard is *covariate protection*: include diagnosis (and age, sex) in the ComBat design so those effects are explicitly preserved while only the residual site component is removed. Our staging pipeline enforces balanced covariate summaries and reports per-site diagnosis counts before harmonization; the real-data QC issue (#5) includes a confounding diagnostic (variance explained by site before vs. after, conditional on diagnosis).
 
 ### Effect size vs. p-value
 
