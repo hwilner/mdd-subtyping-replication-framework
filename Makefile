@@ -35,7 +35,8 @@ folds-demo:
 	python scripts/run_fold.py --data-root $(DATA_ROOT) --synthetic --all
 
 # Regenerate the Paper 1 demo tables/figures from committed artifacts
-# (issue #7 rendering infrastructure; reads reports/loso/ only).
+# (issue #7 rendering infrastructure; reads reports/loso/ and
+# reports/diagnostics/ only — never recomputes a benchmark quantity).
 paper1-demo:
 	python reports/paper1/make_tables.py
 	python reports/paper1/make_figures.py

@@ -24,7 +24,12 @@ TABLE_FILES = (
     "table2_fold_metrics.md",
     "table3_aggregate_metrics.md",
 )
-FIGURE_FILES = ("fig2_loso_metrics_by_site_demo.svg", "fig2_caption.md")
+FIGURE_FILES = (
+    "fig2_loso_metrics_by_site_demo.svg",
+    "fig2_caption.md",
+    "fig3_pre_post_combat_diagnostics_demo.svg",
+    "fig3_caption.md",
+)
 
 
 def _run(script: Path, *args: str) -> subprocess.CompletedProcess:
@@ -114,6 +119,60 @@ def test_figure2_wellformed_and_captioned(tmp_path):
         assert f">{site}<" in svg
     caption = (tmp_path / "fig2_caption.md").read_text()
     assert "Figure 2" in caption and "issue #14" in caption
+
+
+def test_figure3_wellformed_and_captioned(tmp_path):
+    """The Figure 3 SVG parses, carries its caption, and plots the
+    committed diagnostics values."""
+    proc = _run(MAKE_FIGURES, "--out-dir", str(tmp_path))
+    assert proc.returncode == 0, proc.stderr
+    svg = (tmp_path / "fig3_pre_post_combat_diagnostics_demo.svg").read_text()
+    ET.fromstring(svg)  # well-formed XML
+    assert "<desc>" in svg and "not an MDD finding" in svg
+    diag = json.loads(
+        (
+            REPO_ROOT / "reports" / "diagnostics"
+            / "batch_effect_diagnostics_FC.json"
+        ).read_text()
+    )
+    pre, post = diag["pre"], diag["post"]
+    values = (
+        pre["eta_squared_mean"],
+        post["eta_squared_mean"],
+        pre["site_classification"]["accuracy"],
+        post["site_classification"]["accuracy"],
+        pre["site_mean_spread"]["mean"],
+        post["site_mean_spread"]["mean"],
+        pre["site_classification"]["chance_majority"],
+        diag["biological_preservation"]["effect_map_correlation"],
+    )
+    for v in values:
+        assert f"{v:.3f}" in svg
+    caption = (tmp_path / "fig3_caption.md").read_text()
+    assert "Figure 3" in caption and "issue #10" in caption
+
+
+def test_figure3_refuses_non_synthetic_report(tmp_path):
+    """A diagnostics report not labeled synthetic is never rendered as the
+    demo figure."""
+    diag_dir = tmp_path / "diag"
+    diag_dir.mkdir()
+    src = (
+        REPO_ROOT / "reports" / "diagnostics"
+        / "batch_effect_diagnostics_FC.json"
+    )
+    diag = json.loads(src.read_text())
+    diag["synthetic"] = False
+    (diag_dir / "batch_effect_diagnostics_FC.json").write_text(
+        json.dumps(diag)
+    )
+    out = tmp_path / "o"
+    proc = _run(
+        MAKE_FIGURES, "--diagnostics-dir", str(diag_dir), "--out-dir", str(out)
+    )
+    assert proc.returncode != 0
+    assert "synthetic" in proc.stderr
+    assert not (out / "fig3_pre_post_combat_diagnostics_demo.svg").exists()
 
 
 def test_committed_outputs_fresh(tmp_path):

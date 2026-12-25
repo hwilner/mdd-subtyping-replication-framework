@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" font-family="Helvetica, Arial, sans-serif">
+<title>Figure 3 (synthetic demo): pre- vs post-ComBat site-effect diagnostics</title>
+<desc>Figure 3 (synthetic demo). Pre- versus post-ComBat site-effect diagnostics on the staged synthetic demo dataset: per-feature site variance (eta^2, mean), cross-validated site-classification accuracy (dashed line: majority-class chance), and between-site mean spread, before and after harmonization; the case-control effect map is preserved (pre/post correlation 0.990). Source: reports/diagnostics/batch_effect_diagnostics_FC.json (deterministic synthetic diagnostics; not an MDD finding). The real-data version of this figure is planned under issue #10 after harmonization (issue #8) and QC (issue #13).</desc>
+<rect width="780" height="440" fill="white"/>
+<line x1="64" y1="364.00" x2="760" y2="364.00" stroke="#888888" stroke-width="1"/>
+<text x="56" y="368.00" text-anchor="end" font-size="11" fill="#444444">0.0</text>
+<line x1="64" y1="302.40" x2="760" y2="302.40" stroke="#dddddd" stroke-width="1"/>
+<text x="56" y="306.40" text-anchor="end" font-size="11" fill="#444444">0.2</text>
+<line x1="64" y1="240.80" x2="760" y2="240.80" stroke="#dddddd" stroke-width="1"/>
+<text x="56" y="244.80" text-anchor="end" font-size="11" fill="#444444">0.4</text>
+<line x1="64" y1="179.20" x2="760" y2="179.20" stroke="#dddddd" stroke-width="1"/>
+<text x="56" y="183.20" text-anchor="end" font-size="11" fill="#444444">0.6</text>
+<line x1="64" y1="117.60" x2="760" y2="117.60" stroke="#dddddd" stroke-width="1"/>
+<text x="56" y="121.60" text-anchor="end" font-size="11" fill="#444444">0.8</text>
+<line x1="64" y1="56.00" x2="760" y2="56.00" stroke="#dddddd" stroke-width="1"/>
+<text x="56" y="60.00" text-anchor="end" font-size="11" fill="#444444">1.0</text>
+<line x1="64" y1="312.67" x2="760" y2="312.67" stroke="#b279a2" stroke-width="1.5" stroke-dasharray="6,4"/>
+<rect x="102.67" y="307.16" width="77.33" height="56.84" fill="#4c78a8"/>
+<text x="141.33" y="302.16" text-anchor="middle" font-size="10" fill="#222222">0.185</text>
+<rect x="180.00" y="362.96" width="77.33" height="1.04" fill="#f58518"/>
+<text x="218.67" y="357.96" text-anchor="middle" font-size="10" fill="#222222">0.003</text>
+<text x="180.00" y="382" text-anchor="middle" font-size="12" fill="#222222">Site variance (eta^2, mean)</text>
+<rect x="334.67" y="58.57" width="77.33" height="305.43" fill="#4c78a8"/>
+<text x="373.33" y="53.57" text-anchor="middle" font-size="10" fill="#222222">0.992</text>
+<rect x="412.00" y="358.87" width="77.33" height="5.13" fill="#f58518"/>
+<text x="450.67" y="353.87" text-anchor="middle" font-size="10" fill="#222222">0.017</text>
+<text x="412.00" y="382" text-anchor="middle" font-size="12" fill="#222222">Site-classification accuracy</text>
+<rect x="566.67" y="190.48" width="77.33" height="173.52" fill="#4c78a8"/>
+<text x="605.33" y="185.48" text-anchor="middle" font-size="10" fill="#222222">0.563</text>
+<rect x="644.00" y="343.11" width="77.33" height="20.89" fill="#f58518"/>
+<text x="682.67" y="338.11" text-anchor="middle" font-size="10" fill="#222222">0.068</text>
+<text x="644.00" y="382" text-anchor="middle" font-size="12" fill="#222222">Site-mean spread (mean)</text>
+<text x="412.00" y="426" text-anchor="middle" font-size="13" fill="#222222">Diagnostic</text>
+<text x="16" y="210.00" text-anchor="middle" font-size="13" fill="#222222" transform="rotate(-90 16 210.00)">Value</text>
+<text x="412.00" y="20" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Figure 3 (synthetic demo): pre- vs post-ComBat site-effect diagnostics</text>
+<text x="412.00" y="38" text-anchor="middle" font-size="12" fill="#222222">effect-map correlation (pre vs post) = 0.990</text>
+<rect x="76" y="50" width="12" height="12" fill="#4c78a8"/>
+<text x="94" y="60" font-size="11" fill="#222222">pre-ComBat</text>
+<rect x="76" y="68" width="12" height="12" fill="#f58518"/>
+<text x="94" y="78" font-size="11" fill="#222222">post-ComBat</text>
+<line x1="76" y1="92" x2="88" y2="92" stroke="#b279a2" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="94" y="96" font-size="11" fill="#222222">chance (majority) = 0.167</text>
+</svg>
