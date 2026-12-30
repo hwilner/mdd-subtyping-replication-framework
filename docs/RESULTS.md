@@ -159,5 +159,7 @@ The per-finding tabulation of `src/loso_replication/replication_rates.py` was ru
 | `main` | issue-#14 machinery change set (2026-12-06) | `make check-repro`; full pipeline re-run incl. `rates-demo` | Pass; 28/28 committed artifacts byte-identical | 8 committed summary keys reproduced exactly; all prior demo outputs unchanged by the new tabulation track |
 | `main` | issue-#7 Figure-3 demo change set (2026-12-25) | `python -m pytest -q` | 92/92 pass (22.65 s) | Python 3.12.12, CPU; adds 2 Figure-3 rendering tests (issue #7/#10 demo track) |
 | `main` | issue-#7 Figure-3 demo change set (2026-12-25) | `make check-repro`; full pipeline re-run incl. `paper1-demo` | Pass; whole `reports/` tree byte-identical (25 generated demo artifacts) | 8 committed summary keys reproduced exactly; all prior demo outputs unchanged; new Figure 3 outputs deterministic |
+| `main` | issue-#11 release-docs change set (2026-12-30) | `python -m pytest -q` | 96/96 pass (23.24 s) | Python 3.12.12, CPU; adds 4 release-docs/citation metadata tests |
+| `main` | issue-#11 release-docs change set (2026-12-30) | `make check-repro`; full demo pipeline re-run | Pass; `reports/` tree clean after `benchmark-demo`, `folds-demo`, `diagnostics-demo`, `qc-demo`, `rates-demo`, and `paper1-demo` | 8 committed summary keys reproduced exactly; committed demo artifacts regenerate byte-identically; `compileall` and `git diff --check` pass |
 
 The older verification note remains at `results.md`; this file is the paper-style results record used by the README going forward.

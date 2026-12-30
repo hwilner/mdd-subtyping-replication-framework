@@ -21,6 +21,11 @@ dependencies = [
 neurocombat = ["neuroCombat>=0.2"]
 dev = ["pytest>=7.0"]
 
+[project.urls]
+Homepage = "https://github.com/hwilner/mdd-subtyping-replication-framework"
+Repository = "https://github.com/hwilner/mdd-subtyping-replication-framework"
+Issues = "https://github.com/hwilner/mdd-subtyping-replication-framework/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

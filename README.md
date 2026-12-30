@@ -77,7 +77,8 @@ The synthetic run covers 240 subjects, 60 FC features, and 6 sites, with 0 skipp
 | `.github/workflows/ci.yml` | Python 3.10-3.12 tests plus staged-demo and reproducibility checks. |
 | `reports/loso/` | Committed synthetic-demo benchmark outputs; real-data outputs are DUA-restricted. |
 | `tests/` | Synthetic tests for harmonization, LOSO, staging, script provenance, and demo reproducibility. |
-| `docs/` | Introduction, extended introduction, methods, data access, results, Paper 2 handoff notes, and figure documentation. |
+| `docs/` | Introduction, extended introduction, methods, usage guide, data access, results, Paper 2 handoff notes, and figure documentation. |
+| `CITATION.cff` | Citation metadata for the software release (issue #11). |
 
 ## Use and validation
 
@@ -105,7 +106,7 @@ synthetic artifacts):
 
 ```bash
 make folds-demo    # checksummed per-fold outputs under reports/loso/folds/
-make paper1-demo   # regenerate Tables 1-3 and Figure 2 (demo) under reports/paper1/
+make paper1-demo   # regenerate Tables 1-3 and Figures 2-3 (demo) under reports/paper1/
 make rates-demo    # per-finding replication-rate demo (Table 4a + Figure 4) under reports/loso/
 ```
 
@@ -125,7 +126,9 @@ depression, REST-meta-MDD, subtyping, normative modeling, replication, neuroimag
 - [Extended introduction](docs/EXTENDED_INTRODUCTION.md)
 - [Materials and methods](docs/METHODS.md)
 - [Results](docs/RESULTS.md)
+- [Usage guide](docs/USAGE.md)
 - [Paper 2 handoff notes](docs/PAPER2_HANDOFF.md)
 - [REST-meta-MDD Phase II data access](docs/DATA_ACCESS.md)
 - [API overview](src/loso_replication/README.md)
+- [Citation metadata](CITATION.cff)
 - [Contributing](CONTRIBUTING.md)

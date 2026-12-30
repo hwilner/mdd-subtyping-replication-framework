@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "MDD Subtyping-with-Replication Framework"
+abstract: "A leave-one-site-out replication framework for published MDD resting-state connectivity findings, with ComBat harmonization, synthetic ground-truth validation, and a DUA-gated path to REST-meta-MDD Phase II."
+authors:
+  - family-names: Wilner
+    given-names: Harel
+repository-code: "https://github.com/hwilner/mdd-subtyping-replication-framework"
+url: "https://github.com/hwilner/mdd-subtyping-replication-framework"
+license: MIT
+version: "0.1.0"
+keywords:
+  - depression
+  - REST-meta-MDD
+  - subtyping
+  - normative modeling
+  - replication
+  - neuroimaging
+  - reproducible research
